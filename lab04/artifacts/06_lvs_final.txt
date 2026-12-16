@@ -1,0 +1,4 @@
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 4.00g                                                    
+  lv_stripe gr02 -wi-ao---- 3.99g                                                    
+  lv_mirror gr03 rwi-aor--- 1.00g                                    100.00          

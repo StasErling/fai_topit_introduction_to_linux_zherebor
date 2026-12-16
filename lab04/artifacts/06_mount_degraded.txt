@@ -1,0 +1,2 @@
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime

@@ -1,0 +1,52 @@
+total 0
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:01.1-ata-1 -> ../../sr0
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:01.1-ata-1.0 -> ../../sr0
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-1 -> ../../sda
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-1.0 -> ../../sda
+drwxr-xr-x 5 root root 100 Dec 16 12:02 pci-0000:00:0d.0-ata-1.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1.0-part1 -> ../../sda1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1.0-part2 -> ../../sda2
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1.0-part5 -> ../../sda5
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1-part1 -> ../../sda1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1-part2 -> ../../sda2
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-1-part5 -> ../../sda5
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-2 -> ../../sdb
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-2.0 -> ../../sdb
+drwxr-xr-x 5 root root 100 Dec 16 12:02 pci-0000:00:0d.0-ata-2.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-2.0-part1 -> ../../sdb1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-2-part1 -> ../../sdb1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-3 -> ../../sdc
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-3.0 -> ../../sdc
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-3.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-3.0-part1 -> ../../sdc1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-3-part1 -> ../../sdc1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-4 -> ../../sdi
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-4.0 -> ../../sdi
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-4.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-4.0-part1 -> ../../sdi1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-4-part1 -> ../../sdi1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-5 -> ../../sdd
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-5.0 -> ../../sdd
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-5.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-5.0-part1 -> ../../sdd1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-5-part1 -> ../../sdd1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-6 -> ../../sde
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-6.0 -> ../../sde
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-6.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-6.0-part1 -> ../../sde1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-6-part1 -> ../../sde1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-7 -> ../../sdf
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-7.0 -> ../../sdf
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-7.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-7.0-part1 -> ../../sdf1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-7-part1 -> ../../sdf1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-8 -> ../../sdg
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-8.0 -> ../../sdg
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-8.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-8.0-part1 -> ../../sdg1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-8-part1 -> ../../sdg1
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-9 -> ../../sdh
+lrwxrwxrwx 1 root root   9 Dec 16 12:02 pci-0000:00:0d.0-ata-9.0 -> ../../sdh
+drwxr-xr-x 4 root root  80 Dec 16 12:02 pci-0000:00:0d.0-ata-9.0-part
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-9.0-part1 -> ../../sdh1
+lrwxrwxrwx 1 root root  10 Dec 16 12:02 pci-0000:00:0d.0-ata-9-part1 -> ../../sdh1

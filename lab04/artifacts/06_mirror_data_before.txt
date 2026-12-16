@@ -1,0 +1,3 @@
+RAID 1 recovery test
+Linux Laboratory 4
+Data must survive disk failure

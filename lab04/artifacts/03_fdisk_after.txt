@@ -1,0 +1,10 @@
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 9D27AFE4-DC13-4D96-9980-DC97133C9923
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 4192255 4190208   2G Linux filesystem

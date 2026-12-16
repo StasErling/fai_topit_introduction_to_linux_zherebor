@@ -1,0 +1,21 @@
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               0
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       768 / 3.00 GiB
+  Free  PE / Size       254 / 1016.00 MiB
+  VG UUID               HdX635-GQW7-TJp5-HcfN-9MeW-gNsd-a7gWnX
+   

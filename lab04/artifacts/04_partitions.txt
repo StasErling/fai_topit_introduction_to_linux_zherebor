@@ -1,0 +1,22 @@
+NAME    SIZE TYPE PARTTYPENAME         FSTYPE  MOUNTPOINTS
+sda      20G disk                              
+├─sda1 18.9G part Linux                ext4    /
+├─sda2    1K part W95 Ext'd (LBA)              
+└─sda5  1.1G part Linux swap / Solaris swap    [SWAP]
+sdb       2G disk                              
+└─sdb1    2G part Linux filesystem     ext4    
+sdc       2G disk                              
+└─sdc1    2G part Linux LVM                    
+sdd       2G disk                              
+└─sdd1    2G part Linux LVM                    
+sde       2G disk                              
+└─sde1    2G part Linux LVM                    
+sdf       2G disk                              
+└─sdf1    2G part Linux LVM                    
+sdg       2G disk                              
+└─sdg1    2G part Linux LVM                    
+sdh       2G disk                              
+└─sdh1    2G part Linux LVM                    
+sdi       2G disk                              
+└─sdi1    2G part Linux LVM                    
+sr0    50.7M rom                       iso9660 

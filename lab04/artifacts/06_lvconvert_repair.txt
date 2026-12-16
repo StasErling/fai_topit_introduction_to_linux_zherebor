@@ -1,0 +1,13 @@
+Script started on 2026-12-16 12:20:12+03:00 [COMMAND="sudo lvconvert --repair gr03/lv_mirror /dev/sdg1" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="112" LINES="28"]
+[sudo] password for vboxuser: 
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+  WARNING: VG gr03 is missing PV 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH (last written to [unknown]).
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+Attempt to replace failed RAID images (requires full device resync)? [y/n]: гг  y
+  WARNING: Invalid input 'y'.
+Attempt to replace failed RAID images (requires full device resync)? [y/n]: y
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+  Faulty devices in gr03/lv_mirror successfully replaced.
+
+Script done on 2026-12-16 12:22:18+03:00 [COMMAND_EXIT_CODE="0"]

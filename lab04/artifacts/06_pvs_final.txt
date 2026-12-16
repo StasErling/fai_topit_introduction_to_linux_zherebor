@@ -1,0 +1,8 @@
+  PV         VG   Fmt  Attr PSize  PFree   
+  /dev/sdc1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sdd1  gr01 lvm2 a--  <2.00g 1016.00m
+  /dev/sde1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdf1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdg1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdh1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdi1  gr01 lvm2 a--  <2.00g 1020.00m

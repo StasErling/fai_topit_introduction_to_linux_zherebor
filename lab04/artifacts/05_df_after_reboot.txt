@@ -1,0 +1,12 @@
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        949M     0  949M   0% /dev
+tmpfs                       198M  1.4M  197M   1% /run
+/dev/sda1                    19G  6.7G   11G  39% /
+tmpfs                       987M   12K  987M   1% /dev/shm
+tmpfs                       5.0M     0  5.0M   0% /run/lock
+tmpfs                       1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+/dev/mapper/gr03-lv_mirror  974M  280K  906M   1% /mnt/vol3
+/dev/mapper/gr01-lv_linear  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe  3.9G  1.1M  3.7G   1% /mnt/vol2
+tmpfs                       987M   16K  987M   1% /tmp
+tmpfs                       198M   92K  198M   1% /run/user/1000

@@ -1,0 +1,23 @@
+NAME   PATH       SIZE TYPE FSTYPE  MOUNTPOINTS
+sda    /dev/sda    20G disk         
+├─sda1 /dev/sda1 18.9G part ext4    /
+├─sda2 /dev/sda2    1K part         
+└─sda5 /dev/sda5  1.1G part swap    [SWAP]
+sdb    /dev/sdb     2G disk         
+sr0    /dev/sr0  50.7M rom  iso9660 
+NAME   PATH       SIZE TYPE FSTYPE  MOUNTPOINTS
+sda    /dev/sda    20G disk         
+├─sda1 /dev/sda1 18.9G part ext4    /
+├─sda2 /dev/sda2    1K part         
+└─sda5 /dev/sda5  1.1G part swap    [SWAP]
+sdb    /dev/sdb     2G disk         
+└─sdb1 /dev/sdb1    1G part         
+sr0    /dev/sr0  50.7M rom  iso9660 
+NAME   PATH       SIZE TYPE FSTYPE  MOUNTPOINTS
+sda    /dev/sda    20G disk         
+├─sda1 /dev/sda1 18.9G part ext4    /
+├─sda2 /dev/sda2    1K part         
+└─sda5 /dev/sda5  1.1G part swap    [SWAP]
+sdb    /dev/sdb     2G disk         
+└─sdb1 /dev/sdb1    1G part ext4    /mnt/disk1
+sr0    /dev/sr0  50.7M rom  iso9660 

@@ -1,0 +1,4 @@
+pvs: недоступна
+vgs: недоступна
+lvs: недоступна
+Отчет создан: /tmp/tmp.WDVaF7ujgY/inventory.txt

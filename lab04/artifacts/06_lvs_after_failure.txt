@@ -1,0 +1,12 @@
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+  WARNING: VG gr03 is missing PV 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH (last written to /dev/sdg1).
+  LV                   VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Devices                                    
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdc1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdd1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdi1(0)                               
+  lv_stripe            gr02 -wi-ao---- 3.99g                                                     /dev/sde1(0),/dev/sdf1(0)                  
+  lv_mirror            gr03 rwi---r-p- 1.00g                                                     lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 Iwi---r-p- 1.00g                                                     [unknown](1)                               
+  [lv_mirror_rimage_1] gr03 Iwi---r--- 1.00g                                                     /dev/sdh1(1)                               
+  [lv_mirror_rmeta_0]  gr03 ewi---r-p- 4.00m                                                     [unknown](0)                               
+  [lv_mirror_rmeta_1]  gr03 ewi---r--- 4.00m                                                     /dev/sdh1(0)                               
