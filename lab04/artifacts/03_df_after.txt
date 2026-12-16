@@ -1,2 +1,0 @@
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sdb1       2.0G  284K  1.9G   1% /mnt/disk1

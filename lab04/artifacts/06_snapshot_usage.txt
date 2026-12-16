@@ -1,3 +1,0 @@
-  LV        LSize Origin    Data% 
-  lv_linear 4.00g                 
-  snap1     1.00g lv_linear 0.01  

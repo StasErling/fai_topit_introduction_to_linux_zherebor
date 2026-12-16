@@ -1,3 +1,0 @@
-  VG   LV        LSize Origin    Data%  Attr      
-  gr01 lv_linear 4.00g                  owi-aos---
-  gr01 snap1     1.00g lv_linear 0.01   swi-a-s---

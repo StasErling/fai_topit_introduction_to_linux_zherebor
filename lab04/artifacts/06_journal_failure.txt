@@ -1,2 +1,0 @@
-Dec 16 12:13:24 debian-vm lvm[317]:   WARNING: VG gr03 is missing PV 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH (last written to /dev/sdg1).
-Dec 16 12:13:26 debian-vm lvm[449]: PV /dev/sdh1 online, VG gr03 incomplete (need 1).

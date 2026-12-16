@@ -1,6 +1,0 @@
-  LV                   Attr       Cpy%Sync Devices                                    
-  lv_mirror            rwi-aor--- 100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
-  [lv_mirror_rimage_0] iwi-aor---          /dev/sdg1(1)                               
-  [lv_mirror_rimage_1] iwi-aor---          /dev/sdh1(1)                               
-  [lv_mirror_rmeta_0]  ewi-aor---          /dev/sdg1(0)                               
-  [lv_mirror_rmeta_1]  ewi-aor---          /dev/sdh1(0)                               

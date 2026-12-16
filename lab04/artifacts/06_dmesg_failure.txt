@@ -1,4 +1,0 @@
-[    4.638264] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
-[    4.638286] device-mapper: uevent: version 1.0.3
-[    4.638336] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
-[    6.317215] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.

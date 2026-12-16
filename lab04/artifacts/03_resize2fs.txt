@@ -1,4 +1,0 @@
-resize2fs 1.47.2 (1-Jan-2025)
-Resizing the filesystem on /dev/sdb1 to 523776 (4k) blocks.
-The filesystem on /dev/sdb1 is now 523776 (4k) blocks long.
-

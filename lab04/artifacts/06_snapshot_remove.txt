@@ -1,6 +1,0 @@
-Script started on 2026-12-16 12:44:30+03:00 [COMMAND="sudo lvremove /dev/gr01/snap1" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="112" LINES="28"]
-[sudo] password for vboxuser: 
-Do you really want to remove active logical volume gr01/snap1? [y/n]: y
-  Logical volume "snap1" successfully removed.
-
-Script done on 2026-12-16 12:44:35+03:00 [COMMAND_EXIT_CODE="0"]

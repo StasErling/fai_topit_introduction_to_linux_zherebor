@@ -1,2 +1,0 @@
-Filesystem      Inodes  IUsed   IFree IUse% Mounted on
-/dev/sda1      1240320 156121 1084199   13% /

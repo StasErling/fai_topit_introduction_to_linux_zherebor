@@ -1,2 +1,0 @@
-TARGET    SOURCE                 FSTYPE OPTIONS
-/mnt/snap /dev/mapper/gr01-snap1 ext4   ro,relatime

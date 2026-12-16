@@ -1,1 +1,0 @@
-Files /home/vboxuser/lab04/artifacts/06_mirror_checksum_before.txt and /home/vboxuser/lab04/artifacts/06_mirror_checksum_after.txt are identical

@@ -1,8 +1,0 @@
-  PV         VG Fmt  Attr PSize  PFree 
-  /dev/sdc1     lvm2 ---  <2.00g <2.00g
-  /dev/sdd1     lvm2 ---  <2.00g <2.00g
-  /dev/sde1     lvm2 ---  <2.00g <2.00g
-  /dev/sdf1     lvm2 ---  <2.00g <2.00g
-  /dev/sdg1     lvm2 ---  <2.00g <2.00g
-  /dev/sdh1     lvm2 ---  <2.00g <2.00g
-  /dev/sdi1     lvm2 ---  <2.00g <2.00g

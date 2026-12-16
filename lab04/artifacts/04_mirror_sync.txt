@@ -1,6 +1,0 @@
-  LV                   Cpy%Sync Devices                                    
-  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
-  [lv_mirror_rimage_0]          /dev/sdg1(1)                               
-  [lv_mirror_rimage_1]          /dev/sdh1(1)                               
-  [lv_mirror_rmeta_0]           /dev/sdg1(0)                               
-  [lv_mirror_rmeta_1]           /dev/sdh1(0)                               

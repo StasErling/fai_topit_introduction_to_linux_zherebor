@@ -1,2 +1,0 @@
-Filesystem                 Type  Size  Used Avail Use% Mounted on
-/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
