@@ -1,0 +1,2 @@
+Скрипт v4 запущен: Wed Dec 16 12:54:13 PM MSK 2026. Отчет: PASSPORT/inventory.txt
+Скрипт v4 запущен: Wed Dec 16 12:56:58 PM MSK 2026. Отчет: PASSPORT/inventory.txt

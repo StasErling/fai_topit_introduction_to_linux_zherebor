@@ -1,0 +1,2 @@
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr03-lv_mirror ext4  974M  280K  906M   1% /mnt/vol3

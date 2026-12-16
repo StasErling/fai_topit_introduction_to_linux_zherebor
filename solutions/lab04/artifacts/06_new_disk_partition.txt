@@ -1,0 +1,3 @@
+NAME   SIZE PARTTYPENAME FSTYPE
+sdg      2G              
+└─sdg1   2G Linux LVM    

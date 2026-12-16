@@ -1,0 +1,3 @@
+  WARNING: Couldn't find device with uuid 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH.
+  WARNING: VG gr03 is missing PV 1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH (last written to /dev/sdg1).
+  1 logical volume(s) in volume group "gr03" now active

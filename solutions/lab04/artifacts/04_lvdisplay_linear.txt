@@ -1,0 +1,17 @@
+  --- Logical volume ---
+  LV Path                /dev/gr01/lv_linear
+  LV Name                lv_linear
+  VG Name                gr01
+  LV UUID                3LaopJ-Azro-52sC-R4g8-SFIA-1wQ1-bjY1ZI
+  LV Write Access        read/write
+  LV Creation host, time debian-vm, 2026-12-16 11:46:44 +0300
+  LV Status              available
+  # open                 1
+  LV Size                3.00 GiB
+  Current LE             768
+  Segments               2
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           254:0
+   

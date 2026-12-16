@@ -1,0 +1,8 @@
+  PV         PV UUID                                VG   PSize  PFree   
+  /dev/sdc1  7eO0gk-JqLm-3cHC-MEp3-rWqz-MB2Y-iyQEWJ gr01 <2.00g       0 
+  /dev/sdd1  z1InB0-Mw3L-CjlO-FZUV-x5Sn-fx3Q-AOQuyL gr01 <2.00g 1016.00m
+  /dev/sde1  bDfngS-0iqZ-xghr-brz2-nfOM-PTlu-Dn8cBl gr02 <2.00g       0 
+  /dev/sdf1  yRC0F3-WCbk-ukf9-4SeX-1nHX-90Y7-JqslXm gr02 <2.00g       0 
+  /dev/sdg1  1AQqky-u4Ie-4cZc-ZmoF-y2YZ-pZrL-cqwljH gr03 <2.00g 1016.00m
+  /dev/sdh1  0QA47W-LZts-x4Qu-qlEH-BVMO-sV2R-OvCLEt gr03 <2.00g 1016.00m
+  /dev/sdi1  aXTg6q-3gkY-JqSS-S8x6-M85z-8EM7-Iq4Pck gr01 <2.00g 1020.00m

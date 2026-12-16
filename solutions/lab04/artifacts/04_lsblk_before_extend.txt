@@ -1,0 +1,34 @@
+NAME                        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                           8:0    0   20G  0 disk 
+├─sda1                        8:1    0 18.9G  0 part /
+├─sda2                        8:2    0    1K  0 part 
+└─sda5                        8:5    0  1.1G  0 part [SWAP]
+sdb                           8:16   0    2G  0 disk 
+└─sdb1                        8:17   0    2G  0 part 
+sdc                           8:32   0    2G  0 disk 
+└─sdc1                        8:33   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    3G  0 lvm  /mnt/vol1
+sdd                           8:48   0    2G  0 disk 
+└─sdd1                        8:49   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    3G  0 lvm  /mnt/vol1
+sde                           8:64   0    2G  0 disk 
+└─sde1                        8:65   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+sdf                           8:80   0    2G  0 disk 
+└─sdf1                        8:81   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+sdg                           8:96   0    2G  0 disk 
+└─sdg1                        8:97   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_0  254:2    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_0 254:3    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+sdh                           8:112  0    2G  0 disk 
+└─sdh1                        8:113  0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_1  254:4    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_1 254:5    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+sdi                           8:128  0    2G  0 disk 
+└─sdi1                        8:129  0    2G  0 part 
+sr0                          11:0    1 50.7M  1 rom  

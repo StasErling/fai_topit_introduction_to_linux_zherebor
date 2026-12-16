@@ -1,0 +1,2 @@
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear ext4  3.9G  792K  3.7G   1% /mnt/vol1

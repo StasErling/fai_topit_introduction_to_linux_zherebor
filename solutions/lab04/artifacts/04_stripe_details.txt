@@ -1,0 +1,2 @@
+  VG   LV        LSize Type    #Str Stripe Devices                  
+  gr02 lv_stripe 3.99g striped    2 64.00k /dev/sde1(0),/dev/sdf1(0)

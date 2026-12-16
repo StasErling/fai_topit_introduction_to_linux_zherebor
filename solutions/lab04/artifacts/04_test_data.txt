@@ -1,0 +1,3 @@
+Linux Laboratory 4
+LVM linear volume
+Test data for snapshot
