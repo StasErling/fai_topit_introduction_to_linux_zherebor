@@ -1,0 +1,4 @@
+	<title>Проверка сохранности данных в Docker &#8211; Linux — лабораторная № 5</title>
+<link rel="alternate" type="application/rss+xml" title="Linux — лабораторная № 5 &raquo; Проверка сохранности данных в Docker Comments Feed" href="http://127.0.0.1:8080/?feed=rss2&#038;p=5" />
+		<h1 class="wp-block-post-title">Проверка сохранности данных в Docker</h1>
+				<h3 class="wp-block-post-title has-large-font-size"><a href="http://127.0.0.1:8080/?p=5" target="_self" >Проверка сохранности данных в Docker</a></h3>

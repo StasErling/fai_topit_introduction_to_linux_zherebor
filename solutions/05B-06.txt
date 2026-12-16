@@ -1,0 +1,108 @@
+++ hostname
++ test debian-vm = debian-vm
+++ docker ps -a --format '{{.Names}}'
+++ sort
++ test 'wp_db
+wp_web' = 'wp_db
+wp_web'
+++ docker inspect -f '{{range .Mounts}}{{if eq .Destination "/var/lib/mysql"}}{{.Source}}{{end}}{{end}}' wp_db
++ test /wp/db_data = /wp/db_data
+++ docker inspect -f '{{range .Mounts}}{{if eq .Destination "/var/www/html/wp-content"}}{{.Source}}{{end}}{{end}}' wp_web
++ test /wp/wp_data = /wp/wp_data
++ posts
++ docker exec wp_db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -N -e "SELECT ID,post_title FROM wp_posts WHERE post_type=0x706f7374 AND post_status=0x7075626c697368 AND ID>1 ORDER BY ID"'
++ tee artifacts/posts_before.txt
+5	???????? ??????????? ?????? ? Docker
++ test -s artifacts/posts_before.txt
++ umask 077
++ cat
++ cat
++ chmod 600 db.env wp.env
++ umask 022
++ ls -l db.env wp.env
+-rw------- 1 root root  94 Dec 16 20:39 db.env
+-rw------- 1 root root 104 Dec 16 20:39 wp.env
++ cat db.env wp.env
+MYSQL_ROOT_PASSWORD=DemoRoot05
+MYSQL_DATABASE=wordpress
+MYSQL_USER=wp
+MYSQL_PASSWORD=DemoWP05
+WORDPRESS_DB_HOST=wp_db
+WORDPRESS_DB_NAME=wordpress
+WORDPRESS_DB_USER=wp
+WORDPRESS_DB_PASSWORD=DemoWP05
++ docker stop wp_web wp_db
+wp_web
+wp_db
++ docker rm wp_web wp_db
+wp_web
+wp_db
++ docker run -d --name wp_db --network wp_net -v /wp/db_data:/var/lib/mysql --env-file db.env --memory=512m --cpus=0.5 mysql:8.0
+02f240755ebac713c4ec97b01024e62d5e9ed7ec00b9ba54acd3cc8116b67c58
++ docker run -d --name wp_web --network wp_net -v /wp/wp_data:/var/www/html/wp-content -p 8080:80 --env-file wp.env --memory=512m --cpus=0.5 wordpress:6.8-php8.3-apache
+409ee835556b0708963244b7cafbdade47815e2a75fe42513159668b9ada92b0
++ curl --retry 60 --retry-delay 4 --retry-all-errors -fsSI http://localhost:8080
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (52) Empty reply from server
+HTTP/1.1 200 OK
+Date: Wed, 16 Dec 2026 17:40:19 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
++ curl -fsSL 'http://127.0.0.1:8080/?p=5'
++ grep -F 'Проверка сохранности данных в Docker'
++ tee artifacts/posts_after.txt
++ posts
++ docker exec wp_db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u "$MYSQL_USER" "$MYSQL_DATABASE" -N -e "SELECT ID,post_title FROM wp_posts WHERE post_type=0x706f7374 AND post_status=0x7075626c697368 AND ID>1 ORDER BY ID"'
+5	???????? ??????????? ?????? ? Docker
++ diff -u artifacts/posts_before.txt artifacts/posts_after.txt
++ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+409ee835556b   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   51 seconds ago   Up 48 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+02f240755eba   mysql:8.0                     "docker-entrypoint.s…"   58 seconds ago   Up 56 seconds   3306/tcp, 33060/tcp                       wp_db
++ docker inspect -f '{{.Name}} {{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' wp_db wp_web
+/wp_db 536870912 500000000
+/wp_web 536870912 500000000
++ bash artifacts/script_passport_v5.sh artifacts/06_running.txt
+Отчет создан: artifacts/06_running.txt
++ trap 'systemctl start docker && docker start wp_db wp_web' EXIT
++ systemctl stop docker docker.socket
++ bash artifacts/script_passport_v5.sh artifacts/06_stopped.txt
+Отчет создан: artifacts/06_stopped.txt
++ cp PASSPORT/log/report.log artifacts/06_log.txt
++ systemctl start docker
++ docker start wp_db wp_web
+wp_db
+wp_web
++ trap - EXIT
++ curl --retry 60 --retry-delay 4 --retry-all-errors -fsSI http://localhost:8080
+curl: (52) Empty reply from server
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:41:10 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+HTTP/1.1 200 OK
+Date: Wed, 16 Dec 2026 17:41:14 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
++ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED              STATUS          PORTS                                     NAMES
+409ee835556b   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   About a minute ago   Up 13 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+02f240755eba   mysql:8.0                     "docker-entrypoint.s…"   About a minute ago   Up 15 seconds   3306/tcp, 33060/tcp                       wp_db

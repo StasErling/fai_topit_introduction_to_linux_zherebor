@@ -1,0 +1,386 @@
+Версия отчета: v5
+Скрипт запущен пользователем: root
+Права запуска: root
+========Информация о хосте========
+debian-vm
+Wed Dec 16 08:40:27 PM MSK 2026
+========Информация о пользователях========
+root
+vboxuser seat0        2026-12-16 19:39
+vboxuser tty2         2026-12-16 19:39
+vboxuser sshd pts/0   2026-12-16 19:40 (10.0.2.2)
+========Информация о директории========
+/home/vboxuser/lab05
+artifacts
+build
+db.env
+finish.sh
+PASSPORT
+practice.sh
+README.md
+resume.sh
+start.sh
+wp.env
+========Информация о ядре========
+Linux
+6.12.113+deb13-amd64
+x86_64
+========Информация об операционной системе========
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+========Информация о процессоре========
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  1
+On-line CPU(s) list:                     0
+Vendor ID:                               GenuineIntel
+Model name:                              13th Gen Intel(R) Core(TM) i5-13420H
+CPU family:                              6
+Model:                                   186
+Thread(s) per core:                      1
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                5221.96
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt sha_ni arat md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               48 KiB (1 instance)
+L1i cache:                               32 KiB (1 instance)
+L2 cache:                                1.3 MiB (1 instance)
+L3 cache:                                12 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Vulnerable: No microcode
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+========Частота процессора========
+cpu MHz		: 2610.982
+========Информация об оперативной памяти========
+MemTotal:        2021304 kB
+MemFree:           99240 kB
+MemAvailable:     713564 kB
+Buffers:           50248 kB
+Cached:           680316 kB
+SwapCached:        10572 kB
+Active:          1042204 kB
+Inactive:         562392 kB
+Active(anon):     792816 kB
+Inactive(anon):   118576 kB
+Active(file):     249388 kB
+Inactive(file):   443816 kB
+Unevictable:       25492 kB
+Mlocked:           25492 kB
+SwapTotal:       1127420 kB
+SwapFree:         907460 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:             15272 kB
+Writeback:             0 kB
+AnonPages:        838104 kB
+Mapped:           288192 kB
+Shmem:             25428 kB
+KReclaimable:     105320 kB
+Slab:             188544 kB
+SReclaimable:     105320 kB
+SUnreclaim:        83224 kB
+KernelStack:        9808 kB
+PageTables:        19200 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     2138072 kB
+Committed_AS:    5745824 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       33672 kB
+VmallocChunk:          0 kB
+Percpu:              660 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:    346112 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+Unaccepted:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      169920 kB
+DirectMap2M:     1927168 kB
+========Информация о материнской плате========
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 2.5 present.
+
+Handle 0x0008, DMI type 2, 15 bytes
+Base Board Information
+	Manufacturer: Oracle Corporation
+	Product Name: VirtualBox
+	Version: 1.2
+	Serial Number: 0
+	Asset Tag: Not Specified
+	Features:
+		Board is a hosting board
+	Location In Chassis: Not Specified
+	Chassis Handle: 0x0003
+	Type: Motherboard
+	Contained Object Handles: 0
+
+========Информация о BIOS========
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 2.5 present.
+
+Handle 0x0000, DMI type 0, 24 bytes
+BIOS Information
+	Vendor: innotek GmbH
+	Version: VirtualBox
+	Release Date: 12/01/2006
+	Address: 0xE0000
+	Runtime Size: 128 kB
+	ROM Size: 128 kB
+	Characteristics:
+		ISA is supported
+		PCI is supported
+		Boot from CD is supported
+		Selectable boot is supported
+		8042 keyboard services are supported (int 9h)
+		CGA/mono video services are supported (int 10h)
+		ACPI is supported
+		Targeted content distribution is supported
+	BIOS Revision: 0.1
+	Firmware Revision: 0.1
+
+========Информация о PCI устройствах========
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+========Пользователи и безопасность========
+
+Пользователь: root
+UID: 0
+Группы: root
+Последний вход: root             pts/1                                               Mon Nov 16 23:59:45 +0300 2026
+Last password change					: Oct 08, 2026
+Пользователь: vboxuser
+UID: 1000
+Группы: vboxuser sudo users
+Последний вход: vboxuser         ssh      10.0.2.2                                   Wed Dec 16 20:31:07 +0300 2026
+Last password change					: Oct 08, 2026
+Пользователь: ssz-1
+UID: 1001
+Группы: ssz-1 users
+Последний вход: ssz-1            pts/2    10.0.2.2                                   Mon Nov 16 20:02:20 +0300 2026
+Last password change					: Nov 16, 2026
+Пользователь: u1
+UID: 1002
+Группы: u1 users project
+Последний вход: u1                                                                   **Never logged in**
+Last password change					: Nov 16, 2026
+Пользователь: u2
+UID: 1003
+Группы: u2 users project
+Последний вход: u2                                                                   **Never logged in**
+Last password change					: Nov 16, 2026
+Пользователь: u3
+UID: 1004
+Группы: u3 users project
+Последний вход: u3                                                                   **Never logged in**
+Last password change					: Nov 16, 2026
+Пользователь: u4
+UID: 1005
+Группы: u4 users sec2read
+Последний вход: u4               pts/1                                               Mon Nov 16 23:39:12 +0300 2026
+Last password change					: Nov 16, 2026
+Пользователь: u5
+UID: 1006
+Группы: u5 users sec2read
+Последний вход: u5                                                                   **Never logged in**
+Last password change					: Nov 16, 2026
+========Параметры sshd========
+port 22
+logingracetime 30
+maxauthtries 2
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+Параметры из конфигурационных файлов:
+/etc/ssh/sshd_config.d/00-lab3.conf:PermitRootLogin no
+/etc/ssh/sshd_config.d/00-lab3.conf:PasswordAuthentication no
+/etc/ssh/sshd_config.d/00-lab3.conf:PubkeyAuthentication yes
+/etc/ssh/sshd_config.d/00-lab3.conf:MaxAuthTries 2
+/etc/ssh/sshd_config.d/00-lab3.conf:LoginGraceTime 30
+Источник параметров:
+permitrootlogin: указан в конфигурации
+port: явно не задан
+logingracetime: указан в конфигурации
+maxauthtries: указан в конфигурации
+passwordauthentication: указан в конфигурации
+pubkeyauthentication: указан в конфигурации
+========Топ-5 процессов по памяти========
+    PID    PPID USER     %MEM CMD
+  14712   14686 dnsmasq  20.1 mysqld
+   1713    1583 vboxuser  7.1 /usr/bin/gnome-software --gapplication-service
+   1616    1447 vboxuser  6.9 /usr/bin/gnome-shell
+   9925       1 root      4.3 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+   1701    1583 vboxuser  2.9 /usr/libexec/evolution-data-server/evolution-alarm-notify
+========Подозрительные учетные записи========
+Пользователи с пустыми паролями:
+Не обнаружены
+Пользователи с UID 0, кроме root:
+Не обнаружены
+========Файлы с suid========
+/usr/bin/newgrp
+/usr/bin/umount
+/usr/bin/su
+/usr/bin/passwd
+/usr/bin/sudo
+/usr/bin/gpasswd
+/usr/bin/fusermount3
+/usr/bin/ntfs-3g
+/usr/bin/chfn
+/usr/bin/mount
+/usr/bin/pkexec
+/usr/bin/chsh
+/usr/sbin/pppd
+========Диски========
+Устройство | Размер | Сектор (байт) | Секторы по 512 байт | Модель
+/dev/sda |   20G | 512 | 41943040 | VBOX HARDDISK
+/dev/sdb |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdc |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdd |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sde |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdf |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdg |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdh |    2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdi |    2G | 512 | 4194304 | VBOX HARDDISK
+========Разделы========
+Раздел | Родительский диск | Размер | Таблица разделов | PARTUUID
+/dev/sda1 | /dev/sda | 18.9G | dos | 6eaa2564-01
+/dev/sda2 | /dev/sda |    1K | dos | 6eaa2564-02
+/dev/sda5 | /dev/sda |  1.1G | dos | 6eaa2564-05
+/dev/sdb1 | /dev/sdb |    2G | gpt | c39e7fc4-f215-4e54-b756-8b369c09bf75
+/dev/sdc1 | /dev/sdc |    2G | gpt | f34a07a3-61ae-49cb-b50c-f82cda4de230
+/dev/sdd1 | /dev/sdd |    2G | gpt | ec31960e-321b-4869-bbe1-44e5da5216d9
+/dev/sde1 | /dev/sde |    2G | gpt | 1b8791da-0711-4e5a-b54d-1a80696537f6
+/dev/sdf1 | /dev/sdf |    2G | gpt | 36ea0823-b7dd-44c1-9c86-31dbe7ebc91c
+/dev/sdg1 | /dev/sdg |    2G | gpt | 1bde8c3b-33c8-46d7-8e2f-6ca8584fb21b
+/dev/sdh1 | /dev/sdh |    2G | gpt | c2013920-1fa1-4d3b-a361-0ea599a49fb0
+/dev/sdi1 | /dev/sdi |    2G | gpt | e5227237-d0a7-4556-a52d-3e3d758e6f39
+========Файловые системы========
+Устройство | Тип/сигнатура | UUID | Метка | Размер устройства | Размер ФС | Занято | Использовано
+/dev/mapper/gr01-lv_linear | ext4 | b55cb3cd-a0f1-4c3a-9afe-0e61a9d001f6 | — |    4G | 3.9G | 800K | 1%
+/dev/mapper/gr02-lv_stripe | ext4 | b672289d-4171-4bfd-a099-a5701c2d3f15 | — |    4G | 3.9G | 1.1M | 1%
+/dev/mapper/gr03-lv_mirror | ext4 | 54b50bff-054d-4d18-a920-3aa866790911 | — |    1G | 974M | 284K | 1%
+/dev/sda | — | — | — |   20G | — | — | —
+/dev/sda1 | ext4 | 4896c700-2a5d-4791-be7b-0d37eb5ff8c8 | — | 18.9G | 19G | 11G | 58%
+/dev/sda2 | — | — | — |    1K | — | — | —
+/dev/sda5 | swap | a70b5ec1-2a75-4bf8-b99d-c9daa7b60040 | — |  1.1G | — | — | —
+/dev/sdb | — | — | — |    2G | — | — | —
+/dev/sdb1 | ext4 | 8ecbd037-1b6b-4233-96db-a068e909f6a8 | — |    2G | — | — | —
+/dev/sdc | — | — | — |    2G | — | — | —
+/dev/sdc1 | LVM2_member | 7eO0gk-JqLm-3cHC-MEp3-rWqz-MB2Y-iyQEWJ | — |    2G | — | — | —
+/dev/sdd | — | — | — |    2G | — | — | —
+/dev/sdd1 | LVM2_member | z1InB0-Mw3L-CjlO-FZUV-x5Sn-fx3Q-AOQuyL | — |    2G | — | — | —
+/dev/sde | — | — | — |    2G | — | — | —
+/dev/sde1 | LVM2_member | bDfngS-0iqZ-xghr-brz2-nfOM-PTlu-Dn8cBl | — |    2G | — | — | —
+/dev/sdf | — | — | — |    2G | — | — | —
+/dev/sdf1 | LVM2_member | yRC0F3-WCbk-ukf9-4SeX-1nHX-90Y7-JqslXm | — |    2G | — | — | —
+/dev/sdg | — | — | — |    2G | — | — | —
+/dev/sdg1 | LVM2_member | cBvj72-TU1X-4AJf-F57L-ytpr-QKyF-jncw6d | — |    2G | — | — | —
+/dev/sdh | — | — | — |    2G | — | — | —
+/dev/sdh1 | LVM2_member | 0QA47W-LZts-x4Qu-qlEH-BVMO-sV2R-OvCLEt | — |    2G | — | — | —
+/dev/sdi | — | — | — |    2G | — | — | —
+/dev/sdi1 | LVM2_member | aXTg6q-3gkY-JqSS-S8x6-M85z-8EM7-Iq4Pck | — |    2G | — | — | —
+/dev/sr0 | iso9660 | 2026-09-22-08-49-47-42 | VBox_GAs_7.2.20 | 50.7M | — | — | —
+Для несмонтированных ФС статистика df недоступна.
+========Точки монтирования========
+Источник | Точка монтирования | Тип | Опции
+/dev/sda1 / ext4 rw,relatime,errors=remount-ro
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 rw,relatime
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 rw,relatime
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 rw,relatime,stripe=32
+
+Проверка записей /etc/fstab:
+/dev/sda1 -> /: смонтировано
+/dev/sr0 -> /media/cdrom0: НЕ СМОНТИРОВАНО
+/dev/mapper/gr01-lv_linear -> /mnt/vol1: смонтировано
+/dev/mapper/gr02-lv_stripe -> /mnt/vol2: смонтировано
+/dev/mapper/gr03-lv_mirror -> /mnt/vol3: смонтировано
+========LVM========
+Физические тома (PV):
+PV | UUID | VG | Размер | Свободно
+  /dev/sdc1 | 7eO0gk-JqLm-3cHC-MEp3-rWqz-MB2Y-iyQEWJ | gr01 | <2.00g | 0 
+  /dev/sdd1 | z1InB0-Mw3L-CjlO-FZUV-x5Sn-fx3Q-AOQuyL | gr01 | <2.00g | 1016.00m
+  /dev/sde1 | bDfngS-0iqZ-xghr-brz2-nfOM-PTlu-Dn8cBl | gr02 | <2.00g | 0 
+  /dev/sdf1 | yRC0F3-WCbk-ukf9-4SeX-1nHX-90Y7-JqslXm | gr02 | <2.00g | 0 
+  /dev/sdg1 | cBvj72-TU1X-4AJf-F57L-ytpr-QKyF-jncw6d | gr03 | <2.00g | 1016.00m
+  /dev/sdh1 | 0QA47W-LZts-x4Qu-qlEH-BVMO-sV2R-OvCLEt | gr03 | <2.00g | 1016.00m
+  /dev/sdi1 | aXTg6q-3gkY-JqSS-S8x6-M85z-8EM7-Iq4Pck | gr01 | <2.00g | 1020.00m
+
+Группы томов (VG):
+VG | Количество PV | Количество LV | Размер | Свободно
+  gr01 | 3 | 1 | <5.99g | <1.99g
+  gr02 | 2 | 1 | 3.99g | 0 
+  gr03 | 2 | 1 | 3.99g | 1.98g
+
+Логические тома (LV):
+VG | LV | Размер | Тип отображения | Устройства
+  gr01 | lv_linear | 4.00g | linear | /dev/sdc1(0)
+  gr01 | lv_linear | 4.00g | linear | /dev/sdd1(0)
+  gr01 | lv_linear | 4.00g | linear | /dev/sdi1(0)
+  gr02 | lv_stripe | 3.99g | striped | /dev/sde1(0),/dev/sdf1(0)
+  gr03 | lv_mirror | 1.00g | raid1 | lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  gr03 | [lv_mirror_rimage_0] | 1.00g | linear | /dev/sdg1(1)
+  gr03 | [lv_mirror_rimage_1] | 1.00g | linear | /dev/sdh1(1)
+  gr03 | [lv_mirror_rmeta_0] | 4.00m | linear | /dev/sdg1(0)
+  gr03 | [lv_mirror_rmeta_1] | 4.00m | linear | /dev/sdh1(0)
+========Docker========
+Клиент 29.10.2, сервер 29.10.2
+Репозиторий	Тег	ID	Размер
+my-ubuntu	1.0	c7f44937fb96	121MB
+my_ubuntu_nano	latest	c3daec003eda	240MB
+nginx	latest	de707b1306d4	255MB
+mysql	8.0	7dcddc01f13b	1.1GB
+hello-world	latest	8c1bdbe92e92	25.9kB
+wordpress	6.8-php8.3-apache	30bff39330d1	1.06GB
+ubuntu	latest	a8417def3fc3	163MB
+ID	Имя	Образ	Статус	Порты
+409ee835556b	wp_web	wordpress:6.8-php8.3-apache	Up About a minute	0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+02f240755eba	wp_db	mysql:8.0	Up About a minute	3306/tcp, 33060/tcp

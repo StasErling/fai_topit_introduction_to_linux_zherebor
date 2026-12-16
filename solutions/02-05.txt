@@ -1,0 +1,978 @@
+++ hostname
++ test debian-vm = debian-vm
++ case ${1:-all} in
++ docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED         STATUS                     PORTS     NAMES
+5f32f33d8f2e   hello-world   "/hello"   8 seconds ago   Exited (0) 2 seconds ago             serene_wilson
+++ docker ps -aq --filter ancestor=hello-world --filter status=running
++ test -z ''
+++ docker ps -aq
+++ docker ps -aq --filter ancestor=hello-world --filter status=exited
++ test 5f32f33d8f2e = 5f32f33d8f2e
++ docker pull nginx
+Using default tag: latest
+latest: Pulling from library/nginx
+b13b36941fe7: Pulling fs layer
+40748add9f4f: Pulling fs layer
+df7e987f4725: Pulling fs layer
+0f46490caf80: Pulling fs layer
+5dfd90f4cd43: Pulling fs layer
+c745cb659b7c: Pulling fs layer
+36f6fd318124: Pulling fs layer
+36f6fd318124: Download complete
+b13b36941fe7: Download complete
+0f46490caf80: Download complete
+5dfd90f4cd43: Download complete
+c745cb659b7c: Download complete
+f7ed8b40d157: Download complete
+cd6fe9994b04: Download complete
+df7e987f4725: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+df7e987f4725: Pull complete
+0f46490caf80: Pull complete
+5dfd90f4cd43: Pull complete
+c745cb659b7c: Pull complete
+36f6fd318124: Pull complete
+b13b36941fe7: Pull complete
+Digest: sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+Status: Downloaded newer image for nginx:latest
+docker.io/library/nginx:latest
++ docker pull ubuntu
+Using default tag: latest
+latest: Pulling from library/ubuntu
+061e132f6062: Pulling fs layer
+07873f573b71: Pulling fs layer
+061e132f6062: Download complete
+9598104fee80: Download complete
+07873f573b71: Download complete
+07873f573b71: Pull complete
+061e132f6062: Pull complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:latest
+docker.io/library/ubuntu:latest
++ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB   U    
+nginx:latest         de707b1306d4        255MB         69.8MB        
+ubuntu:latest        a8417def3fc3        163MB         45.9MB        
++ docker create --name web1 nginx
+33d5d5bd5863368ee8ba4cfe62244a9efe15772efb12532025a7cb781fc0eda2
++ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
++ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED              STATUS                          PORTS     NAMES
+33d5d5bd5863   nginx         "/docker-entrypoint.…"   1 second ago         Created                                   web1
+5f32f33d8f2e   hello-world   "/hello"                 About a minute ago   Exited (0) About a minute ago             serene_wilson
++ docker start web1
+web1
++ docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS        PORTS     NAMES
+33d5d5bd5863   nginx     "/docker-entrypoint.…"   3 seconds ago   Up 1 second   80/tcp    web1
++ docker stop web1
+web1
++ docker run -d --name web2 nginx
+1e117813d6dc72a51288d96d9489689716b7900241be0ceff8e9a6476e8eb109
++ docker run -it --name u1 ubuntu bash -c 'echo "Ubuntu"; exit'
+Ubuntu
++ docker run --rm ubuntu echo 'Hello, Docker!'
+Hello, Docker!
++ docker run -d --name web3 --memory=256m --cpus=0.5 nginx
+474a85b94b8bdabeeadbfad948cfbc281d7d584557356a5b88695efba5cc93e4
++ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                   CREATED              STATUS                          PORTS     NAMES
+474a85b94b8b   nginx         "/docker-entrypoint.…"    1 second ago         Up Less than a second           80/tcp    web3
+cebafccc4754   ubuntu        "bash -c 'echo \"Ubun…"   5 seconds ago        Exited (0) 3 seconds ago                  u1
+1e117813d6dc   nginx         "/docker-entrypoint.…"    6 seconds ago        Up 6 seconds                    80/tcp    web2
+33d5d5bd5863   nginx         "/docker-entrypoint.…"    10 seconds ago       Exited (0) 7 seconds ago                  web1
+5f32f33d8f2e   hello-world   "/hello"                  About a minute ago   Exited (0) About a minute ago             serene_wilson
++ docker logs web2
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/16 17:18:23 [notice] 1#1: using the "epoll" event method
+2026/12/16 17:18:23 [notice] 1#1: nginx/1.31.11
+2026/12/16 17:18:23 [notice] 1#1: built by gcc 14.2.0 (Debian 14.2.0-19) 
+2026/12/16 17:18:23 [notice] 1#1: OS: Linux 6.12.113+deb13-amd64
+2026/12/16 17:18:23 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+2026/12/16 17:18:23 [notice] 1#1: start worker processes
+2026/12/16 17:18:23 [notice] 1#1: start worker process 29
++ docker top web2
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                10997               10973               2                   20:18               ?                   00:00:00            nginx: master process nginx -g daemon off;
+tss                 11045               10997               0                   20:18               ?                   00:00:00            nginx: worker process
++ ps -ef
++ grep '[n]ginx'
+root       10997   10973  2 20:18 ?        00:00:00 nginx: master process nginx -g daemon off;
+tss        11045   10997  0 20:18 ?        00:00:00 nginx: worker process
+root       11270   11247 14 20:18 ?        00:00:00 nginx: master process nginx -g daemon off;
+tss        11320   11270  0 20:18 ?        00:00:00 nginx: worker process
+++ docker inspect -f '{{.State.Pid}}' web2
++ pid=10997
++ grep NSpid /proc/10997/status
+NSpid:	10997	1
++ pstree -sp 10997
+systemd(1)---containerd-shim(10973)---nginx(10997)---nginx(11045)
++ docker exec web2 ls /
+bin
+boot
+dev
+docker-entrypoint.d
+docker-entrypoint.sh
+etc
+home
+lib
+lib64
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
++ docker exec -it web2 bash -c 'pwd; whoami'
+/
+root
++ docker stats --no-stream
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+474a85b94b8b   web3      0.00%     2.672MiB / 256MiB     1.04%     1.98kB / 126B   12.3kB / 8.19kB   2
+1e117813d6dc   web2      0.00%     2.672MiB / 1.928GiB   0.14%     3.02kB / 126B   0B / 12.3kB       2
++ docker inspect web3
++ grep -E '"(IPAddress|Memory|NanoCpus)"'
+            "Memory": 268435456,
+            "NanoCpus": 500000000,
+                    "IPAddress": "172.17.0.3",
++ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                   CREATED              STATUS                          PORTS     NAMES
+474a85b94b8b   nginx         "/docker-entrypoint.…"    6 seconds ago        Up 5 seconds                    80/tcp    web3
+cebafccc4754   ubuntu        "bash -c 'echo \"Ubun…"   10 seconds ago       Exited (0) 8 seconds ago                  u1
+1e117813d6dc   nginx         "/docker-entrypoint.…"    11 seconds ago       Up 10 seconds                   80/tcp    web2
+33d5d5bd5863   nginx         "/docker-entrypoint.…"    15 seconds ago       Exited (0) 11 seconds ago                 web1
+5f32f33d8f2e   hello-world   "/hello"                  About a minute ago   Exited (0) About a minute ago             serene_wilson
++ for n in web1 web2 u1 web3
++ docker rm -f web1
+web1
++ for n in web1 web2 u1 web3
++ docker rm -f web2
+web2
++ for n in web1 web2 u1 web3
++ docker rm -f u1
+u1
++ for n in web1 web2 u1 web3
++ docker rm -f web3
+web3
++ docker ps -aq --filter ancestor=hello-world --filter status=exited
++ xargs -r docker rm
+5f32f33d8f2e
+++ docker ps -aq
++ test -z ''
++ docker run -d --name test1 nginx
+d7522eac186c193dfd862d56abc1fa5e877f723bf3839c4301da5c421b741789
++ docker run -d --name test2 nginx
+c9dc122ccac44eb21cc321245e1364329edd22c555fd5f39df8a382c118ca9e9
++ for answer in NO 'I AM SURE' 'I AM SURE'
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS                  PORTS     NAMES
+c9dc122ccac4   nginx     "/docker-entrypoint.…"   2 seconds ago   Up Less than a second   80/tcp    test2
+d7522eac186c   nginx     "/docker-entrypoint.…"   4 seconds ago   Up 2 seconds            80/tcp    test1
+++ docker ps -a --format '{{.Names}}'
+++ grep -vxE 'test[12]'
+++ true
++ test -z ''
++ cleanup_test
++ IFS=
++ read -r -p 'I AM SURE? ' reply
++ [[ NO == \I\ \A\M\ \S\U\R\E ]]
++ echo CANCELED
+CANCELED
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
+c9dc122ccac4   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 1 second    80/tcp    test2
+d7522eac186c   nginx     "/docker-entrypoint.…"   4 seconds ago   Up 2 seconds   80/tcp    test1
++ for answer in NO 'I AM SURE' 'I AM SURE'
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
+c9dc122ccac4   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 1 second    80/tcp    test2
+d7522eac186c   nginx     "/docker-entrypoint.…"   4 seconds ago   Up 3 seconds   80/tcp    test1
+++ docker ps -a --format '{{.Names}}'
+++ grep -vxE 'test[12]'
+++ true
++ test -z ''
++ cleanup_test
++ IFS=
++ read -r -p 'I AM SURE? ' reply
++ [[ I AM SURE == \I\ \A\M\ \S\U\R\E ]]
++ docker ps -aq
++ xargs -r docker rm -f
+c9dc122ccac4
+d7522eac186c
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
++ for answer in NO 'I AM SURE' 'I AM SURE'
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+++ docker ps -a --format '{{.Names}}'
+++ grep -vxE 'test[12]'
+++ true
++ test -z ''
++ cleanup_test
++ IFS=
++ read -r -p 'I AM SURE? ' reply
++ [[ I AM SURE == \I\ \A\M\ \S\U\R\E ]]
++ docker ps -aq
++ xargs -r docker rm -f
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
++ docker run -dit --name base ubuntu
+1dba153dbb358a777a4999b35456a2205cae814adac90815a72372f76cd0ae0a
++ docker exec base bash -c 'apt-get update && apt-get install -y nano'
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [777 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1059 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [615 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 28.6 MB in 21s (1378 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+Suggested packages:
+  hunspell
+The following NEW packages will be installed:
+  nano
+0 upgraded, 1 newly installed, 0 to remove and 26 not upgraded.
+Need to get 289 kB of archives.
+After this operation, 893 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nano amd64 8.7.1-1ubuntu0.1 [289 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 289 kB in 2s (153 kB/s)
+Selecting previously unselected package nano.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../nano_8.7.1-1ubuntu0.1_amd64.deb ...
+Unpacking nano (8.7.1-1ubuntu0.1) ...
+Setting up nano (8.7.1-1ubuntu0.1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) does not exist
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) does not exist
++ docker diff base
++ head -20 artifacts/03_diff.txt
+C /usr
+C /usr/share
+C /usr/share/doc-base
+A /usr/share/doc-base/nano.nano
+A /usr/share/doc-base/nano.nano-faq
+C /usr/share/lintian
+C /usr/share/lintian/overrides
+A /usr/share/lintian/overrides/nano
+C /usr/share/doc
+A /usr/share/doc/nano
+A /usr/share/doc/nano/changelog.Debian.gz
+A /usr/share/doc/nano/copyright
+A /usr/share/doc/nano/examples
+C /usr/share/info
+A /usr/share/info/nano.info.gz
+A /usr/share/nano
+A /usr/share/nano/extra
+A /usr/share/nano/extra/ada.nanorc
+A /usr/share/nano/extra/fortran.nanorc
+A /usr/share/nano/extra/haskell.nanorc
++ grep /usr/bin/nano artifacts/03_diff.txt
+A /usr/bin/nano
++ docker run --rm ubuntu which nano
++ echo 'which nano: код 1'
+which nano: код 1
++ docker commit base my_ubuntu_nano
+sha256:c3daec003edada5a1b05c5ff362188ca784beccf1c18aadd0e33734a1f86eb46
++ docker run --rm my_ubuntu_nano which nano
+/usr/bin/nano
++ docker rm -f base
+base
++ docker run --rm my_ubuntu_nano which nano
+/usr/bin/nano
++ mkdir -p build
++ cp artifacts/Dockerfile build/
++ cd build
++ docker build -t my-ubuntu:1.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 163B 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 6.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+#4 resolve docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18 0.1s done
+#4 DONE 0.2s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+#4 DONE 0.3s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 0B / 29.80MB 0.2s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 3.15MB / 29.80MB 1.5s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 5.24MB / 29.80MB 1.8s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 7.34MB / 29.80MB 2.3s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 10.49MB / 29.80MB 2.6s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 12.58MB / 29.80MB 2.9s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 16.78MB / 29.80MB 3.2s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 19.92MB / 29.80MB 3.6s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 22.02MB / 29.80MB 4.1s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 24.12MB / 29.80MB 4.2s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 26.21MB / 29.80MB 4.5s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 28.31MB / 29.80MB 4.8s
+#4 sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 29.80MB / 29.80MB 5.1s done
+#4 extracting sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55
+#4 extracting sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55 4.0s done
+#4 DONE 9.4s
+
+#5 [2/2] RUN apt-get update && apt-get install -y nano iputils-ping && rm -rf /var/lib/apt/lists/*
+#5 2.599 Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#5 2.797 Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#5 3.789 Get:3 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+#5 4.531 Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#5 5.557 Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#5 6.396 Get:6 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#5 7.483 Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#5 8.196 Get:8 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1637 kB]
+#5 10.53 Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1616 kB]
+#5 12.42 Get:10 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+#5 110.7 Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#5 119.0 Get:12 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#5 119.9 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2234 kB]
+#5 131.8 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+#5 145.8 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+#5 146.3 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1915 kB]
+#5 156.7 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#5 156.7 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#5 156.9 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#5 157.1 Fetched 34.8 MB in 2min 35s (225 kB/s)
+#5 157.1 Reading package lists...
+#5 161.6 Reading package lists...
+#5 166.4 Building dependency tree...
+#5 167.3 Reading state information...
+#5 168.6 The following additional packages will be installed:
+#5 168.6   libcap2-bin libpam-cap
+#5 168.6 Suggested packages:
+#5 168.6   hunspell
+#5 169.1 The following NEW packages will be installed:
+#5 169.2   iputils-ping libcap2-bin libpam-cap nano
+#5 170.1 0 upgraded, 4 newly installed, 0 to remove and 2 not upgraded.
+#5 170.1 Need to get 373 kB of archives.
+#5 170.1 After this operation, 1178 kB of additional disk space will be used.
+#5 170.1 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcap2-bin amd64 1:2.66-5ubuntu2.4 [34.1 kB]
+#5 170.6 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 iputils-ping amd64 3:20240117-1ubuntu0.1 [44.6 kB]
+#5 170.7 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpam-cap amd64 1:2.66-5ubuntu2.4 [12.5 kB]
+#5 170.7 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nano amd64 7.2-2ubuntu0.2 [282 kB]
+#5 171.4 debconf: delaying package configuration, since apt-utils is not installed
+#5 171.5 Fetched 373 kB in 2s (221 kB/s)
+#5 171.6 Selecting previously unselected package libcap2-bin.
+#5 171.6 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+#5 171.6 Preparing to unpack .../libcap2-bin_1%3a2.66-5ubuntu2.4_amd64.deb ...
+#5 171.6 Unpacking libcap2-bin (1:2.66-5ubuntu2.4) ...
+#5 171.8 Selecting previously unselected package iputils-ping.
+#5 171.8 Preparing to unpack .../iputils-ping_3%3a20240117-1ubuntu0.1_amd64.deb ...
+#5 171.8 Unpacking iputils-ping (3:20240117-1ubuntu0.1) ...
+#5 171.9 Selecting previously unselected package libpam-cap:amd64.
+#5 171.9 Preparing to unpack .../libpam-cap_1%3a2.66-5ubuntu2.4_amd64.deb ...
+#5 171.9 Unpacking libpam-cap:amd64 (1:2.66-5ubuntu2.4) ...
+#5 172.0 Selecting previously unselected package nano.
+#5 172.0 Preparing to unpack .../nano_7.2-2ubuntu0.2_amd64.deb ...
+#5 172.0 Unpacking nano (7.2-2ubuntu0.2) ...
+#5 172.2 Setting up libcap2-bin (1:2.66-5ubuntu2.4) ...
+#5 172.2 Setting up nano (7.2-2ubuntu0.2) ...
+#5 172.3 update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+#5 172.3 update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) doesn't exist
+#5 172.3 update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+#5 172.3 update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) doesn't exist
+#5 172.3 Setting up libpam-cap:amd64 (1:2.66-5ubuntu2.4) ...
+#5 172.6 debconf: unable to initialize frontend: Dialog
+#5 172.6 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#5 172.6 debconf: falling back to frontend: Readline
+#5 172.6 debconf: unable to initialize frontend: Readline
+#5 172.6 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/x86_64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#5 172.6 debconf: falling back to frontend: Teletype
+#5 172.9 Setting up iputils-ping (3:20240117-1ubuntu0.1) ...
+#5 DONE 173.4s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 3.0s done
+#6 exporting manifest sha256:2500884d4a3f9ffe1a3571b64c2a175b78bfd0b18643f770f856f69b2450ac6c
+#6 exporting manifest sha256:2500884d4a3f9ffe1a3571b64c2a175b78bfd0b18643f770f856f69b2450ac6c 0.2s done
+#6 exporting config sha256:5f66b12a6197dfb065092bec08e8816aa0da22150a478fd9142d130fc87b72bf
+#6 exporting config sha256:5f66b12a6197dfb065092bec08e8816aa0da22150a478fd9142d130fc87b72bf 0.2s done
+#6 exporting attestation manifest sha256:19bf48d02411e5913fe6b69eec1c039ea339f73954c23c6ecea725c048118ce7
+#6 exporting attestation manifest sha256:19bf48d02411e5913fe6b69eec1c039ea339f73954c23c6ecea725c048118ce7 0.3s done
+#6 exporting manifest list sha256:c7f44937fb96ad71f58dcd77d9a660f96fba30563ea03b267d72bde5e5c59bab
+#6 exporting manifest list sha256:c7f44937fb96ad71f58dcd77d9a660f96fba30563ea03b267d72bde5e5c59bab 0.1s done
+#6 naming to docker.io/library/my-ubuntu:1.0 0.0s done
+#6 unpacking to docker.io/library/my-ubuntu:1.0
+#6 unpacking to docker.io/library/my-ubuntu:1.0 0.5s done
+#6 DONE 4.7s
++ docker run --rm my-ubuntu:1.0 bash -c 'nano --version && ping -c 1 localhost'
+ GNU nano, version 7.2
+ (C) 2023 the Free Software Foundation and various contributors
+ Compiled options: --disable-libmagic --enable-utf8
+PING localhost (::1) 56 data bytes
+64 bytes from localhost (::1): icmp_seq=1 ttl=64 time=0.470 ms
+
+--- localhost ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.470/0.470/0.470/0.000 ms
++ docker images
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest      8c1bdbe92e92       25.9kB         9.49kB        
+my-ubuntu:1.0           c7f44937fb96        121MB         30.4MB        
+my_ubuntu_nano:latest   c3daec003eda        240MB         75.7MB        
+nginx:latest            de707b1306d4        255MB         69.8MB        
+ubuntu:latest           a8417def3fc3        163MB         45.9MB        
++ docker image history my_ubuntu_nano
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+c3daec003eda   3 minutes ago   /bin/bash                                       47.8MB    
+a8417def3fc3   3 weeks ago     umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      3 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      3 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      3 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      3 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      3 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      3 weeks ago     umoci raw add-layer --image /home/buildd/roc…   117MB     
++ docker image history my-ubuntu:1.0
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+c7f44937fb96   12 seconds ago   CMD ["/bin/bash"]                               0B        buildkit.dockerfile.v0
+<missing>      12 seconds ago   RUN /bin/sh -c apt-get update && apt-get ins…   2.45MB    buildkit.dockerfile.v0
+<missing>      44 hours ago     /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      44 hours ago     /bin/sh -c #(nop) ADD file:386e8095830c34a79…   87.7MB    
+<missing>      44 hours ago     /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      44 hours ago     /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      44 hours ago     /bin/sh -c #(nop)  ARG RELEASE                  0B        
++ mkdir /tmp/realdir
++ echo host
++ docker run -d --name d1 -v /tmp/realdir:/app ubuntu sleep infinity
+3fed9fbb75b08ca540e4ad0e3c0a3c82187f66b1348381c5e5a1df9f967652b1
++ docker exec d1 ls /app
+host.txt
++ docker exec d1 bash -c 'echo container >/app/guest.txt'
++ cat /tmp/realdir/guest.txt
+container
++ docker cp /tmp/realdir/host.txt d1:/tmp/copy
++ docker cp d1:/tmp/copy artifacts/04_copy.txt
++ cmp /tmp/realdir/host.txt artifacts/04_copy.txt
++ docker volume inspect my_data
++ docker volume create my_data
+my_data
++ docker run -d --name d2 -v my_data:/data ubuntu sleep infinity
+eab977882155f666ae60651c53822435379aebb8681a42d49b624ef329dd14f4
++ docker exec d2 bash -c 'echo saved >/data/test'
++ docker rm -f d2
+d2
++ docker run --rm -v my_data:/data ubuntu cat /data/test
+saved
++ docker volume ls
+DRIVER    VOLUME NAME
+local     my_data
++ docker volume inspect my_data
+[
+    {
+        "CreatedAt": "2026-12-16T20:23:07+03:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my_data/_data",
+        "Name": "my_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
++ docker run -d --name web -p 8080:80 nginx
+aed53c3cd681c8f6271af366da23af0172eb8b89bf5d9f1d7a4180a6b8df3360
++ curl --retry 8 --retry-connrefused --retry-all-errors -fsS http://localhost:8080
+curl: (56) Recv failure: Connection reset by peer
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
++ ss -ltnp
++ grep 8080
+LISTEN 0      4096         0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=13289,fd=8))
+LISTEN 0      4096            [::]:8080         [::]:*    users:(("docker-proxy",pid=13293,fd=8))
++ docker stop web
+web
++ docker rm web
+web
++ docker network create my_network
+f9836d9154985490c8b23ff4034bdc156c9196b89845f93faada775c0cb6eb49
++ for n in u1 u2
++ docker run -dit --name u1 --network my_network my-ubuntu:1.0
+df239f204277c795ff6c47b420a80a2f52a8aad4b91d18f216b381532054c1ff
++ for n in u1 u2
++ docker run -dit --name u2 --network my_network my-ubuntu:1.0
+595edbe3b6a410301f611e20f27417a37b025b8c208cecea3aad7a26e6a72e37
++ docker exec u1 ping -c 2 u2
+PING u2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=1 ttl=64 time=1.04 ms
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=2 ttl=64 time=0.088 ms
+
+--- u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.088/0.565/1.042/0.477 ms
++ docker network ls
+NETWORK ID     NAME         DRIVER    SCOPE
+0a6a561dac65   bridge       bridge    local
+62691671f458   host         host      local
+f9836d915498   my_network   bridge    local
+beaf0e41e44b   none         null      local
++ docker network inspect my_network
+[
+    {
+        "Name": "my_network",
+        "Id": "f9836d9154985490c8b23ff4034bdc156c9196b89845f93faada775c0cb6eb49",
+        "Created": "2026-12-16T20:23:18.8289582+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "595edbe3b6a410301f611e20f27417a37b025b8c208cecea3aad7a26e6a72e37": {
+                "Name": "u2",
+                "EndpointID": "b71772e3e12186687b3187bd7feae57cfecb396a14f340d1acb7aa6de5b9f087",
+                "MacAddress": "b2:72:6f:77:3f:5e",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "df239f204277c795ff6c47b420a80a2f52a8aad4b91d18f216b381532054c1ff": {
+                "Name": "u1",
+                "EndpointID": "cf81c85011f2e92738a1f12ad79de407dde7c17dfaf04739432e2782707b8897",
+                "MacAddress": "06:0d:8f:b7:3c:e9",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
++ docker rm -f d1 u1 u2
+d1
+u1
+u2
++ docker volume rm my_data
+my_data
++ docker network rm my_network
+my_network
++ docker pull mysql:8.0
+8.0: Pulling from library/mysql
+96d30d9fbee8: Pulling fs layer
+edf85873f64e: Pulling fs layer
+6ef6c7b50a93: Pulling fs layer
+e3e5d1ac74c1: Pulling fs layer
+0d74d296605b: Pulling fs layer
+297d04cfe470: Pulling fs layer
+4c8a3e0d4e4b: Pulling fs layer
+a63160a5eda1: Pulling fs layer
+7534d1db9f8d: Pulling fs layer
+49ec2dab01d9: Pulling fs layer
+ab24264a27e9: Pulling fs layer
+796812c73292: Download complete
+ab24264a27e9: Download complete
+96d30d9fbee8: Download complete
+6ef6c7b50a93: Download complete
+af166387641d: Download complete
+e3e5d1ac74c1: Download complete
+297d04cfe470: Download complete
+4c8a3e0d4e4b: Download complete
+0d74d296605b: Download complete
+7534d1db9f8d: Download complete
+edf85873f64e: Download complete
+a63160a5eda1: Download complete
+edf85873f64e: Pull complete
+6ef6c7b50a93: Pull complete
+e3e5d1ac74c1: Pull complete
+0d74d296605b: Pull complete
+297d04cfe470: Pull complete
+4c8a3e0d4e4b: Pull complete
+49ec2dab01d9: Download complete
+a63160a5eda1: Pull complete
+7534d1db9f8d: Pull complete
+49ec2dab01d9: Pull complete
+ab24264a27e9: Pull complete
+96d30d9fbee8: Pull complete
+Digest: sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+Status: Downloaded newer image for mysql:8.0
+docker.io/library/mysql:8.0
++ docker pull wordpress:6.8-php8.3-apache
+6.8-php8.3-apache: Pulling from library/wordpress
+ece88f57b218: Pulling fs layer
+0e4bc2bd6656: Pulling fs layer
+5ff292d92bef: Pulling fs layer
+30d3fccd4e77: Pulling fs layer
+2e42a5718777: Pulling fs layer
+1786c40e6ef6: Pulling fs layer
+d546c1d12a7f: Pulling fs layer
+64709930f968: Pulling fs layer
+d1a33af9a2e4: Pulling fs layer
+b95356b5f483: Pulling fs layer
+8e3cf1a078fa: Pulling fs layer
+dba783666fd7: Pulling fs layer
+387c70da0b5e: Pulling fs layer
+f3c8c18e18ce: Pulling fs layer
+2da9ad8b7fb7: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7e701ee4b7b2: Pulling fs layer
+28d867254d43: Pulling fs layer
+17988f9e24c9: Pulling fs layer
+27f4c48d5338: Pulling fs layer
+fcbc612be48f: Pulling fs layer
+8cc6cf260c6a: Pulling fs layer
+8b7bcd1f528e: Pulling fs layer
+a3a74878ba86: Pulling fs layer
+dae3f2bf7d29: Download complete
+a3a74878ba86: Download complete
+ece88f57b218: Download complete
+98ee865191d5: Download complete
+5ff292d92bef: Download complete
+2e42a5718777: Download complete
+1786c40e6ef6: Download complete
+d546c1d12a7f: Download complete
+64709930f968: Download complete
+0e4bc2bd6656: Download complete
+b95356b5f483: Download complete
+d1a33af9a2e4: Download complete
+dba783666fd7: Download complete
+8e3cf1a078fa: Download complete
+387c70da0b5e: Download complete
+2da9ad8b7fb7: Download complete
+f3c8c18e18ce: Download complete
+4f4fb700ef54: Download complete
+0e4bc2bd6656: Pull complete
+5ff292d92bef: Pull complete
+7e701ee4b7b2: Download complete
+17988f9e24c9: Download complete
+27f4c48d5338: Download complete
+fcbc612be48f: Download complete
+28d867254d43: Download complete
+8b7bcd1f528e: Download complete
+8cc6cf260c6a: Download complete
+30d3fccd4e77: Download complete
+30d3fccd4e77: Pull complete
+2e42a5718777: Pull complete
+1786c40e6ef6: Pull complete
+d546c1d12a7f: Pull complete
+64709930f968: Pull complete
+d1a33af9a2e4: Pull complete
+b95356b5f483: Pull complete
+8e3cf1a078fa: Pull complete
+dba783666fd7: Pull complete
+387c70da0b5e: Pull complete
+f3c8c18e18ce: Pull complete
+2da9ad8b7fb7: Pull complete
+4f4fb700ef54: Pull complete
+7e701ee4b7b2: Pull complete
+28d867254d43: Pull complete
+17988f9e24c9: Pull complete
+27f4c48d5338: Pull complete
+fcbc612be48f: Pull complete
+8cc6cf260c6a: Pull complete
+8b7bcd1f528e: Pull complete
+a3a74878ba86: Pull complete
+ece88f57b218: Pull complete
+Digest: sha256:30bff39330d1693b0ce13d32fc9b7bb67193064f040b7d60d3494e136fa599d4
+Status: Downloaded newer image for wordpress:6.8-php8.3-apache
+docker.io/library/wordpress:6.8-php8.3-apache
++ test '!' -e /wp
++ docker network create wp_net
+e428d683f297c8a657d6dcc81676bde3df60e80b0d22f84df65c53b5fd358e64
++ mkdir -p /wp/db_data /wp/wp_data
++ docker run -d --name wp_db --network wp_net -v /wp/db_data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=DemoRoot05 -e MYSQL_DATABASE=wordpress -e MYSQL_USER=wp -e MYSQL_PASSWORD=DemoWP05 mysql:8.0
+7e616a8738f288a657593ea0587d5173dbd2248efce27e008b02614cf7e436b5
++ docker run -d --name wp_web --network wp_net -v /wp/wp_data:/var/www/html/wp-content -p 8080:80 -e WORDPRESS_DB_HOST=wp_db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DB_USER=wp -e WORDPRESS_DB_PASSWORD=DemoWP05 wordpress:6.8-php8.3-apache
+b9a445c6d3d4934903e41745ada97cd2d08e6f0948f15060b32f026a4936d766
++ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED         STATUS         PORTS                                     NAMES
+b9a445c6d3d4   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   5 seconds ago   Up 3 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+7e616a8738f2   mysql:8.0                     "docker-entrypoint.s…"   9 seconds ago   Up 6 seconds   3306/tcp, 33060/tcp                       wp_db
++ docker stats --no-stream
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O     PIDS
+b9a445c6d3d4   wp_web    57.67%    17.17MiB / 1.928GiB   0.87%     2.47kB / 126B   5.84MB / 0B   2
+7e616a8738f2   wp_db     57.22%    50.19MiB / 1.928GiB   2.54%     6.22kB / 126B   45.7MB / 0B   2
++ curl --retry 20 --retry-delay 4 --retry-all-errors -fsSI http://localhost:8080
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:25 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:30 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:34 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:38 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:42 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:47 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:51 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:55 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:27:59 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:03 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:07 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:11 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:15 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:19 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:23 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:27 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:31 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:35 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+curl: (22) The requested URL returned error: 500
+HTTP/1.1 500 Internal Server Error
+Date: Wed, 16 Dec 2026 17:28:39 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
