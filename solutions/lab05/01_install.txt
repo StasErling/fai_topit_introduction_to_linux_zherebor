@@ -1,0 +1,387 @@
++ command -v docker
++ bash artifacts/script_passport_v5.sh artifacts/06_before.txt
+Отчет создан: artifacts/06_before.txt
++ apt-get update
+Get:1 http://security.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Get:3 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:4 http://security.debian.org/debian-security trixie-security/main Sources [278 kB]
+Get:5 http://security.debian.org/debian-security trixie-security/main amd64 Packages [330 kB]
+Get:6 http://security.debian.org/debian-security trixie-security/main Translation-en [197 kB]
+Fetched 896 kB in 3s (319 kB/s)
+Reading package lists...
++ apt-get install -y ca-certificates curl
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.107+deb13-amd64
+Use 'sudo apt autoremove' to remove it.
+The following NEW packages will be installed:
+  curl
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 1 newly installed, 0 to remove and 119 not upgraded.
+Need to get 270 kB/431 kB of archives.
+After this operation, 504 kB of additional disk space will be used.
+Get:1 http://security.debian.org/debian-security trixie-security/main amd64 curl amd64 8.14.1-2+deb13u7 [270 kB]
+apt-listchanges: Reading changelogs...
+Preconfiguring packages ...
+Fetched 270 kB in 1s (273 kB/s)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 140956 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_20250419+deb13u1_all.deb ...
+Unpacking ca-certificates (20250419+deb13u1) over (20250419) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../curl_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking curl (8.14.1-2+deb13u7) ...
+Setting up ca-certificates (20250419+deb13u1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL
+0 added, 2 removed; done.
+Setting up curl (8.14.1-2+deb13u7) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for ca-certificates (20250419+deb13u1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
++ install -m 0755 -d /etc/apt/keyrings
++ curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
++ chmod a+r /etc/apt/keyrings/docker.asc
++ cat
+++ dpkg --print-architecture
++ apt-get update
+Hit:1 http://security.debian.org/debian-security trixie-security InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Get:4 https://download.docker.com/linux/debian trixie InRelease [32.5 kB]
+Get:5 https://download.docker.com/linux/debian trixie/stable amd64 Packages [56.0 kB]
+Fetched 88.5 kB in 3s (30.1 kB/s)
+Reading package lists...
++ apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.107+deb13-amd64
+Use 'sudo apt autoremove' to remove it.
+The following additional packages will be installed:
+  docker-ce-rootless-extras git git-man iptables liberror-perl libip4tc2
+  libip6tc2 patch pigz
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin git-doc git-email git-gui
+  gitk gitweb git-cvs git-mediawiki git-svn firewalld ed diffutils-doc
+The following NEW packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce docker-ce-cli
+  docker-ce-rootless-extras docker-compose-plugin git git-man iptables
+  liberror-perl libip4tc2 libip6tc2 patch pigz
+0 upgraded, 14 newly installed, 0 to remove and 119 not upgraded.
+Need to get 106 MB of archives.
+After this operation, 435 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 libip4tc2 amd64 1.8.11-2 [20.0 kB]
+Get:2 https://download.docker.com/linux/debian trixie/stable amd64 containerd.io amd64 2.4.3-1~debian.13~trixie [23.3 MB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libip6tc2 amd64 1.8.11-2 [20.3 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 iptables amd64 1.8.11-2 [361 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 pigz amd64 2.8-1 [62.7 kB]
+Get:6 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+Get:7 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2,205 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8,862 kB]
+Err:9 http://deb.debian.org/debian trixie/main amd64 patch amd64 2.8-2
+  404  Not Found [IP: 198.18.2.43 80]
+Get:10 https://download.docker.com/linux/debian trixie/stable amd64 docker-ce-cli amd64 5:29.10.2-1~debian.13~trixie [8,623 kB]
+Get:11 https://download.docker.com/linux/debian trixie/stable amd64 docker-ce amd64 5:29.10.2-1~debian.13~trixie [25.0 MB]
+Get:12 https://download.docker.com/linux/debian trixie/stable amd64 docker-buildx-plugin amd64 0.39.1-1~debian.13~trixie [18.0 MB]
+Get:13 https://download.docker.com/linux/debian trixie/stable amd64 docker-ce-rootless-extras amd64 5:29.10.2-1~debian.13~trixie [10.8 MB]
+Get:14 https://download.docker.com/linux/debian trixie/stable amd64 docker-compose-plugin amd64 5.8.1-1~debian.13~trixie [8,497 kB]
+Fetched 106 MB in 15s (6,885 kB/s)
+E: Failed to fetch http://deb.debian.org/debian/pool/main/p/patch/patch_2.8-2_amd64.deb  404  Not Found [IP: 198.18.2.43 80]
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
++ command -v docker
++ [[ ! -s artifacts/06_before.txt ]]
++ apt-get update
+Hit:1 http://security.debian.org/debian-security trixie-security InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 https://download.docker.com/linux/debian trixie InRelease
+Hit:4 http://deb.debian.org/debian trixie-updates InRelease
+Reading package lists...
++ apt-get install -y ca-certificates curl
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ca-certificates is already the newest version (20250419+deb13u1).
+curl is already the newest version (8.14.1-2+deb13u7).
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.107+deb13-amd64
+Use 'sudo apt autoremove' to remove it.
+0 upgraded, 0 newly installed, 0 to remove and 119 not upgraded.
++ install -m 0755 -d /etc/apt/keyrings
++ curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
++ chmod a+r /etc/apt/keyrings/docker.asc
++ cat
+++ dpkg --print-architecture
++ apt-get update
+Hit:1 http://security.debian.org/debian-security trixie-security InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 https://download.docker.com/linux/debian trixie InRelease
+Hit:4 http://deb.debian.org/debian trixie-updates InRelease
+Reading package lists...
++ apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  linux-image-6.12.107+deb13-amd64
+Use 'sudo apt autoremove' to remove it.
+The following additional packages will be installed:
+  iptables libip4tc2 libip6tc2
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin firewalld
+Recommended packages:
+  docker-ce-rootless-extras git pigz
+The following NEW packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce docker-ce-cli
+  docker-compose-plugin iptables libip4tc2 libip6tc2
+0 upgraded, 8 newly installed, 0 to remove and 119 not upgraded.
+Need to get 0 B/83.8 MB of archives.
+After this operation, 355 MB of additional disk space will be used.
+Selecting previously unselected package containerd.io.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 140966 files and directories currently installed.)
+Preparing to unpack .../0-containerd.io_2.4.3-1~debian.13~trixie_amd64.deb ...
+Unpacking containerd.io (2.4.3-1~debian.13~trixie) ...
+Selecting previously unselected package docker-ce-cli.
+Preparing to unpack .../1-docker-ce-cli_5%3a29.10.2-1~debian.13~trixie_amd64.deb ...
+Unpacking docker-ce-cli (5:29.10.2-1~debian.13~trixie) ...
+Selecting previously unselected package libip4tc2:amd64.
+Preparing to unpack .../2-libip4tc2_1.8.11-2_amd64.deb ...
+Unpacking libip4tc2:amd64 (1.8.11-2) ...
+Selecting previously unselected package libip6tc2:amd64.
+Preparing to unpack .../3-libip6tc2_1.8.11-2_amd64.deb ...
+Unpacking libip6tc2:amd64 (1.8.11-2) ...
+Selecting previously unselected package iptables.
+Preparing to unpack .../4-iptables_1.8.11-2_amd64.deb ...
+Unpacking iptables (1.8.11-2) ...
+Selecting previously unselected package docker-ce.
+Preparing to unpack .../5-docker-ce_5%3a29.10.2-1~debian.13~trixie_amd64.deb ...
+Unpacking docker-ce (5:29.10.2-1~debian.13~trixie) ...
+Selecting previously unselected package docker-buildx-plugin.
+Preparing to unpack .../6-docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb ...
+Unpacking docker-buildx-plugin (0.39.1-1~debian.13~trixie) ...
+Selecting previously unselected package docker-compose-plugin.
+Preparing to unpack .../7-docker-compose-plugin_5.8.1-1~debian.13~trixie_amd64.deb ...
+Unpacking docker-compose-plugin (5.8.1-1~debian.13~trixie) ...
+Setting up libip4tc2:amd64 (1.8.11-2) ...
+Setting up libip6tc2:amd64 (1.8.11-2) ...
+Setting up docker-buildx-plugin (0.39.1-1~debian.13~trixie) ...
+Setting up containerd.io (2.4.3-1~debian.13~trixie) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/usr/lib/systemd/system/containerd.service'.
+
+Setting up docker-compose-plugin (5.8.1-1~debian.13~trixie) ...
+Setting up docker-ce-cli (5:29.10.2-1~debian.13~trixie) ...
+Setting up iptables (1.8.11-2) ...
+update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/docker.socket' → '/usr/lib/systemd/system/docker.socket'.
+
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
++ systemctl enable --now docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
++ systemctl status docker --no-pager
+● docker.service - Docker Application Container Engine
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 20:16:17 MSK; 33s ago
+ Invocation: 7a639eb006a441b5832052e0d3d4b0b6
+TriggeredBy: ● docker.socket
+       Docs: https://docs.docker.com
+   Main PID: 9925 (dockerd)
+      Tasks: 8
+     Memory: 32.5M (peak: 34.2M)
+        CPU: 2.604s
+     CGroup: /system.slice/docker.service
+             └─9925 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+
+Dec 16 20:16:13 debian-vm dockerd[9925]: time="2026-12-16T20:16:13.900522937+03:00" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: Error: Could not process rule: No such file or directory\ndelete table ip docker-bridges\n                ^^^^^^^^^^^^^^\n exit status 1"
+Dec 16 20:16:13 debian-vm dockerd[9925]: time="2026-12-16T20:16:13.929689684+03:00" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: Error: Could not process rule: No such file or directory\ndelete table ip6 docker-bridges\n                 ^^^^^^^^^^^^^^\n exit status 1"
+Dec 16 20:16:16 debian-vm dockerd[9925]: time="2026-12-16T20:16:16.790658759+03:00" level=info msg="Loading containers: done."
+Dec 16 20:16:16 debian-vm dockerd[9925]: time="2026-12-16T20:16:16.868914986+03:00" level=info msg="Docker daemon" commit=d47b472 containerd-snapshotter=true storage-driver=overlayfs version=29.10.2
+Dec 16 20:16:16 debian-vm dockerd[9925]: time="2026-12-16T20:16:16.869175593+03:00" level=info msg="Initializing buildkit"
+Dec 16 20:16:17 debian-vm dockerd[9925]: time="2026-12-16T20:16:17.291362893+03:00" level=warning msg="git source cannot be enabled: failed to find git binary: exec: \"git\": executable file not found in $PATH"
+Dec 16 20:16:17 debian-vm dockerd[9925]: time="2026-12-16T20:16:17.312380851+03:00" level=info msg="Completed buildkit initialization"
+Dec 16 20:16:17 debian-vm dockerd[9925]: time="2026-12-16T20:16:17.326443077+03:00" level=info msg="Daemon has completed initialization"
+Dec 16 20:16:17 debian-vm dockerd[9925]: time="2026-12-16T20:16:17.326974234+03:00" level=info msg="API listen on /run/docker.sock"
+Dec 16 20:16:17 debian-vm systemd[1]: Started docker.service - Docker Application Container Engine.
++ docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
++ docker version
+Client: Docker Engine - Community
+ Version:           29.10.2
+ API version:       1.57
+ Go version:        go1.27.5
+ Git commit:        57d3ebd
+ Built:             Thu Dec 10 20:26:19 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.2
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.5
+  Git commit:       d47b472
+  Built:            Thu Dec 10 20:26:11 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.3
+  GitCommit:        4c315d1b6e22360ebab31214e9e4302f503988df
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
++ docker system info
+Client: Docker Engine - Community
+ Version:    29.10.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.8.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 1
+  Running: 0
+  Paused: 0
+  Stopped: 1
+ Images: 1
+ Server Version: 29.10.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 4c315d1b6e22360ebab31214e9e4302f503988df
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+   Profile: default
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.12.113+deb13-amd64
+ Operating System: Debian GNU/Linux 13 (trixie)
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 1
+ Total Memory: 1.928GiB
+ Name: debian-vm
+ ID: 0d660109-753e-45d2-b9fd-da71b182e497
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
++ echo 'Этап 1 завершён'
+Этап 1 завершён
